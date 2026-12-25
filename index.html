@@ -15,30 +15,17 @@
   <link rel="icon" type="image/svg+xml" href="icon-phoenix.svg" />
   <link rel="apple-touch-icon" href="icon-phoenix.svg" />
   <style>
-    html, body { margin:0; padding:0; width:100%; height:100%; background:#050811; color:#eef4ff; font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+    html, body { margin:0; padding:0; width:100%; height:100%; background:#050811; overflow:hidden; }
     iframe { width:100%; height:100%; border:none; display:block; }
-    .setup { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:24px; text-align:center; gap:14px; }
-    input { width:100%; max-width:460px; padding:12px 14px; border-radius:12px; border:1px solid #00f0ff; background:#091229; color:#fff; font-size:14px; }
-    button { padding:12px 20px; border-radius:12px; border:none; background:linear-gradient(180deg,#f59e0b,#d97706); color:#090d16; font-weight:900; font-size:14px; cursor:pointer; }
   </style>
 </head>
 <body>
-  <div id="setupBox" class="setup" style="display:none;">
-    <img src="icon-phoenix.svg" style="width:92px;height:92px;border-radius:20px;" />
-    <h2 style="margin:0;">JD PHOENIX CAPITAL — Most PWA</h2>
-    <p style="color:#8ea3c7;font-size:13px;max-width:420px;margin:0;">Wklej poniżej swój adres wdrożonej aplikacji Google Apps Script (kończący się na <code>/exec</code>):</p>
-    <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-    <button onclick="saveGasUrl()">Zapisz i Uruchom</button>
-  </div>
-  <iframe id="appFrame" style="display:none;" allow="clipboard-read; clipboard-write"></iframe>
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzwbOsEIgPs6TPvTQzuLyM_HZyRMxC2wWeltwt2GWjY5WTlSPvTkxS3vnav811tOo4V/exec" allow="clipboard-read; clipboard-write"></iframe>
   <script>
-    // Wpisz tu swój link GAS (/exec), jeśli chcesz uruchamiać bez pytania na każdym urządzeniu:
-    const DEFAULT_GAS_URL = '';
-    const STORE_KEY = 'jd_phoenix_gas_url';
     let deferredPrompt = null;
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=44').then(reg => {
+      navigator.serviceWorker.register('./sw.js?v=45').then(reg => {
         try { reg.update(); } catch (e) {}
       }).catch(() => {});
     }
@@ -63,22 +50,9 @@
       }
     });
 
-    function launch(url) {
-      document.getElementById('setupBox').style.display = 'none';
-      const fr = document.getElementById('appFrame');
-      fr.onload = () => setTimeout(notifyIframePwaReady, 600);
-      fr.src = url;
-      fr.style.display = 'block';
-    }
-    function saveGasUrl() {
-      const u = document.getElementById('gasUrlInput').value.trim();
-      if (!u.startsWith('https://')) return alert('Podaj prawidłowy link https://...');
-      localStorage.setItem(STORE_KEY, u);
-      launch(u);
-    }
-    const saved = DEFAULT_GAS_URL || localStorage.getItem(STORE_KEY);
-    if (saved) launch(saved);
-    else document.getElementById('setupBox').style.display = 'flex';
+    document.getElementById('appFrame').addEventListener('load', () => {
+      setTimeout(notifyIframePwaReady, 500);
+    });
   </script>
 </body>
 </html>

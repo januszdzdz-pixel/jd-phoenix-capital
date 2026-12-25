@@ -1,4 +1,4 @@
-const CACHE = 'jd-phoenix-pwa-v44';
+const CACHE = 'jd-phoenix-pwa-v45';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -19,7 +19,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const isNav = req.mode === 'navigate' || (req.url && (req.url.endsWith('/') || req.url.includes('index.html')));
   if (isNav) {
-    // Zawsze pobieraj najnowszą wersję index.html prosto z sieci (zero starego cache!)
     e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
     return;
   }

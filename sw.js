@@ -1,4 +1,4 @@
-const CACHE = 'jd-phoenix-pwa-v42';
+const CACHE = 'jd-phoenix-pwa-v43';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-phoenix.svg'])));
   self.skipWaiting();

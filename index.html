@@ -15,44 +15,30 @@
   <link rel="icon" type="image/svg+xml" href="icon-phoenix.svg" />
   <link rel="apple-touch-icon" href="icon-phoenix.svg" />
   <style>
-    html, body { margin:0; padding:0; width:100%; height:100%; background:#050811; overflow:hidden; }
-    iframe { width:100%; height:100%; border:none; display:block; }
+    html, body { margin:0; padding:0; width:100vw; max-width:100%; height:100dvh; background:#050811; overflow:hidden; }
+    iframe { width:100%; height:100dvh; border:none; display:block; }
   </style>
 </head>
 <body>
   <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzwbOsEIgPs6TPvTQzuLyM_HZyRMxC2wWeltwt2GWjY5WTlSPvTkxS3vnav811tOo4V/exec" allow="clipboard-read; clipboard-write"></iframe>
   <script>
     let deferredPrompt = null;
-
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=45').then(reg => {
-        try { reg.update(); } catch (e) {}
-      }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=52').then(reg => { try { reg.update(); } catch (e) {} }).catch(() => {});
     }
-
     function notifyIframePwaReady() {
       const fr = document.getElementById('appFrame');
       if (fr && fr.contentWindow && deferredPrompt) {
         try { fr.contentWindow.postMessage({ type: 'JD_PWA_READY' }, '*'); } catch (e) {}
       }
     }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      notifyIframePwaReady();
-    });
-
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; notifyIframePwaReady(); });
     window.addEventListener('message', (ev) => {
       if (ev && ev.data && ev.data.type === 'JD_TRIGGER_INSTALL' && deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+        deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
       }
     });
-
-    document.getElementById('appFrame').addEventListener('load', () => {
-      setTimeout(notifyIframePwaReady, 500);
-    });
+    document.getElementById('appFrame').addEventListener('load', () => setTimeout(notifyIframePwaReady, 500));
   </script>
 </body>
 </html>
